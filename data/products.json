@@ -1,0 +1,253 @@
+[
+    {
+        "product_id": "P101",
+        "name": "Wireless Noise Cancelling Headphones",
+        "category": "Electronics",
+        "price": 199.99,
+        "tags": [
+            "noise-cancelling",
+            "wireless",
+            "bluetooth",
+            "audio"
+        ],
+        "average_rating": 4.7,
+        "ratings_count": 120
+    },
+    {
+        "product_id": "P102",
+        "name": "Mechanical Gaming Keyboard",
+        "category": "Electronics",
+        "price": 89.99,
+        "tags": [
+            "keyboard",
+            "wired",
+            "gaming",
+            "rgb",
+            "mechanical"
+        ],
+        "average_rating": 4.5,
+        "ratings_count": 85
+    },
+    {
+        "product_id": "P103",
+        "name": "Ergonomic Wireless Mouse",
+        "category": "Electronics",
+        "price": 49.99,
+        "tags": [
+            "ergonomic",
+            "wireless",
+            "mouse",
+            "bluetooth"
+        ],
+        "average_rating": 4.3,
+        "ratings_count": 64
+    },
+    {
+        "product_id": "P104",
+        "name": "4K Ultra HD Smart Monitor",
+        "category": "Electronics",
+        "price": 349.99,
+        "tags": [
+            "display",
+            "4k",
+            "gaming",
+            "hdmi",
+            "monitor"
+        ],
+        "average_rating": 4.6,
+        "ratings_count": 45
+    },
+    {
+        "product_id": "P105",
+        "name": "Portable Power Bank 20000mAh",
+        "category": "Electronics",
+        "price": 29.99,
+        "tags": [
+            "charger",
+            "portable",
+            "power-bank",
+            "usb-c"
+        ],
+        "average_rating": 4.2,
+        "ratings_count": 210
+    },
+    {
+        "product_id": "P201",
+        "name": "Non-Slip Yoga Mat",
+        "category": "Fitness",
+        "price": 24.99,
+        "tags": [
+            "exercise",
+            "yoga",
+            "mat",
+            "home-gym",
+            "non-slip"
+        ],
+        "average_rating": 4.8,
+        "ratings_count": 150
+    },
+    {
+        "product_id": "P202",
+        "name": "Adjustable Dumbbells Set (20kg)",
+        "category": "Fitness",
+        "price": 119.99,
+        "tags": [
+            "adjustable",
+            "home-gym",
+            "weights",
+            "dumbbells",
+            "strength"
+        ],
+        "average_rating": 4.6,
+        "ratings_count": 92
+    },
+    {
+        "product_id": "P203",
+        "name": "Smart Fitness Tracker Watch",
+        "category": "Fitness",
+        "price": 79.99,
+        "tags": [
+            "watch",
+            "smart",
+            "fitness-tracker",
+            "heart-rate",
+            "bluetooth"
+        ],
+        "average_rating": 4.4,
+        "ratings_count": 180
+    },
+    {
+        "product_id": "P204",
+        "name": "Insulated Stainless Steel Water Bottle",
+        "category": "Fitness",
+        "price": 19.99,
+        "tags": [
+            "insulated",
+            "water-bottle",
+            "steel",
+            "gym"
+        ],
+        "average_rating": 4.7,
+        "ratings_count": 320
+    },
+    {
+        "product_id": "P301",
+        "name": "Instant Pot 7-in-1 Multi-Cooker",
+        "category": "Home & Kitchen",
+        "price": 89.99,
+        "tags": [
+            "instant-pot",
+            "multi-cooker",
+            "kitchen",
+            "cooker",
+            "appliance"
+        ],
+        "average_rating": 4.8,
+        "ratings_count": 450
+    },
+    {
+        "product_id": "P302",
+        "name": "Electric Gooseneck Drip Kettle",
+        "category": "Home & Kitchen",
+        "price": 59.99,
+        "tags": [
+            "kettle",
+            "kitchen",
+            "tea",
+            "electric",
+            "coffee"
+        ],
+        "average_rating": 4.5,
+        "ratings_count": 115
+    },
+    {
+        "product_id": "P303",
+        "name": "Automatic Espresso Machine",
+        "category": "Home & Kitchen",
+        "price": 499.99,
+        "tags": [
+            "machine",
+            "espresso",
+            "kitchen",
+            "automatic",
+            "coffee"
+        ],
+        "average_rating": 4.7,
+        "ratings_count": 55
+    },
+    {
+        "product_id": "P304",
+        "name": "Air Fryer XL 5.8 Quart",
+        "category": "Home & Kitchen",
+        "price": 99.99,
+        "tags": [
+            "air-fryer",
+            "fryer",
+            "kitchen",
+            "healthy",
+            "appliance"
+        ],
+        "average_rating": 4.6,
+        "ratings_count": 280
+    },
+    {
+        "product_id": "P401",
+        "name": "Introduction to Algorithms (CLRS)",
+        "category": "Books",
+        "price": 85.0,
+        "tags": [
+            "textbook",
+            "algorithms",
+            "dsa",
+            "education",
+            "coding"
+        ],
+        "average_rating": 4.9,
+        "ratings_count": 98
+    },
+    {
+        "product_id": "P402",
+        "name": "Clean Code",
+        "category": "Books",
+        "price": 37.99,
+        "tags": [
+            "programming",
+            "clean-code",
+            "software",
+            "best-practices",
+            "development"
+        ],
+        "average_rating": 4.8,
+        "ratings_count": 143
+    },
+    {
+        "product_id": "P403",
+        "name": "Designing Data-Intensive Applications",
+        "category": "Books",
+        "price": 45.0,
+        "tags": [
+            "data",
+            "advanced",
+            "architecture",
+            "software",
+            "system-design"
+        ],
+        "average_rating": 4.9,
+        "ratings_count": 75
+    },
+    {
+        "product_id": "P404",
+        "name": "Atomic Habits",
+        "category": "Books",
+        "price": 16.99,
+        "tags": [
+            "self-help",
+            "productivity",
+            "psychology",
+            "habits",
+            "best-seller"
+        ],
+        "average_rating": 4.8,
+        "ratings_count": 850
+    }
+]

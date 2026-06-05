@@ -1,0 +1,36 @@
+======================================================================
+E-COMMERCE RECOMMENDATION ENGINE - EVALUATION REPORT
+======================================================================
+
+User Profile:
+  - User ID: U1001
+  - Username: alex_techie
+  - Purchase History: ['P103', 'P101']
+  - Current Cart: ['P102', 'P401']
+  - Search History: ['headphones', 'mouse', 'wireless', 'dsa', 'algorithms']
+
+----------------------------------------------------------------------
+RECOMMENDATIONS BEFORE ACTIVITY
+----------------------------------------------------------------------
+  1. [P104] 4K Ultra HD Smart Monitor | Category: Electronics | Price: $349.99 | Rating: 4.6 (Score: 0.4996)
+  2. [P105] Portable Power Bank 20000mAh | Category: Electronics | Price: $29.99 | Rating: 4.2 (Score: 0.4500)
+  3. [P102] Mechanical Gaming Keyboard | Category: Electronics | Price: $89.99 | Rating: 4.5 (Score: 0.2980)
+  4. [P301] Instant Pot 7-in-1 Multi-Cooker | Category: Home & Kitchen | Price: $89.99 | Rating: 4.8 (Score: 0.2537)
+  5. [P401] Introduction to Algorithms (CLRS) | Category: Books | Price: $85.0 | Rating: 4.9 (Score: 0.2535)
+
+----------------------------------------------------------------------
+USER ACTIVITY SIMULATED: Searched for 'algorithms', viewed and added 'Introduction to Algorithms (CLRS)' to cart, and rated 'Clean Code' as 5.0★.
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+RECOMMENDATIONS AFTER ACTIVITY
+----------------------------------------------------------------------
+  1. [P402] Clean Code | Category: Books | Price: $37.99 | Rating: 4.8 (Score: 0.8042)
+  2. [P401] Introduction to Algorithms (CLRS) | Category: Books | Price: $85.0 | Rating: 4.9 (Score: 0.5500)
+  3. [P104] 4K Ultra HD Smart Monitor | Category: Electronics | Price: $349.99 | Rating: 4.6 (Score: 0.4797)
+  4. [P105] Portable Power Bank 20000mAh | Category: Electronics | Price: $29.99 | Rating: 4.2 (Score: 0.4500)
+  5. [P403] Designing Data-Intensive Applications | Category: Books | Price: $45.0 | Rating: 4.9 (Score: 0.3742)
+
+======================================================================
+Report generated successfully. Saved in outputs/recommendation_report_U1001.txt
+======================================================================

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecEngine – E-Commerce DSA Recommendation Engine</title>
+  <meta name="description" content="A DSA-powered e-commerce product recommendation engine using Trie, Heap, Graph, and Jaccard Similarity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <div>
+        <h1>RecEngine</h1>
+        <p>DSA-Powered Recommendation System</p>
+      </div>
+    </div>
+
+    <div class="login-badges">
+      <span class="badge"><i class="fa-solid fa-sitemap"></i> Trie Search</span>
+      <span class="badge"><i class="fa-solid fa-circle-nodes"></i> Graph</span>
+      <span class="badge"><i class="fa-solid fa-layer-group"></i> Heap</span>
+    </div>
+
+    <div class="login-tabs">
+      <button class="ltab active" id="ltab-existing">Sign In</button>
+      <button class="ltab" id="ltab-new">New Profile</button>
+    </div>
+
+    <!-- Existing user panel -->
+    <div class="login-panel active" id="panel-existing">
+      <label class="field-label"><i class="fa-solid fa-user"></i> Username</label>
+      <input type="text" id="login-username" class="login-input" placeholder="e.g. alex_techie" maxlength="24" />
+      
+      <label class="field-label"><i class="fa-solid fa-key"></i> Password</label>
+      <input type="password" id="login-password" class="login-input" placeholder="••••••••" />
+
+      <button class="login-cta" id="btn-login">
+        <i class="fa-solid fa-right-to-bracket"></i> Enter Dashboard
+      </button>
+    </div>
+
+    <!-- New user signup panel -->
+    <div class="login-panel" id="panel-new">
+      <label class="field-label"><i class="fa-solid fa-user-plus"></i> Choose a username</label>
+      <input type="text" id="signup-name" class="login-input" placeholder="e.g. book_lover_99" maxlength="24" />
+
+      <label class="field-label"><i class="fa-solid fa-key"></i> Password</label>
+      <input type="password" id="signup-password" class="login-input" placeholder="••••••••" />
+
+      <button class="login-cta" id="btn-signup">
+        <i class="fa-solid fa-sparkles"></i> Create Profile & Enter
+      </button>
+    </div>
+
+    <p class="login-note"><i class="fa-solid fa-lock"></i> All data lives in memory — nothing is sent to any server.</p>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <div>
+        <h2>RecEngine</h2>
+        <span>.dsa</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <button class="nav-item active" data-tab="tab-catalog">
+        <i class="fa-solid fa-store"></i><span>Catalog</span>
+      </button>
+      <button class="nav-item" data-tab="tab-recs">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span>Recommendations</span>
+      </button>
+      <button class="nav-item" data-tab="tab-graph">
+        <i class="fa-solid fa-circle-nodes"></i><span>User Graph</span>
+      </button>
+      <button class="nav-item" data-tab="tab-trie">
+        <i class="fa-solid fa-sitemap"></i><span>Trie Visualizer</span>
+      </button>
+      <button class="nav-item" data-tab="tab-sim">
+        <i class="fa-solid fa-flask"></i><span>Simulation Lab</span>
+      </button>
+    </nav>
+
+    <div class="sb-user-card">
+      <div class="suc-header">
+        <div class="suc-avatar" id="suc-avatar">A</div>
+        <div>
+          <h4 id="suc-name">alex_techie</h4>
+          <span id="suc-id">U1001</span>
+        </div>
+      </div>
+      <div class="suc-stats">
+        <div class="suc-stat">
+          <span id="suc-purchases">0</span>
+          <small>Bought</small>
+        </div>
+        <div class="suc-stat">
+          <span id="suc-cart">0</span>
+          <small>In Cart</small>
+        </div>
+        <div class="suc-stat">
+          <span id="suc-ratings">0</span>
+          <small>Rated</small>
+        </div>
+      </div>
+      <label class="field-label" style="margin-top:.75rem;">Switch profile</label>
+      <select id="profile-switcher" class="sb-select"></select>
+      <button class="logout-btn" id="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Log out
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Prefix search (e.g. 'wire', 'coo', 'algo')…" autocomplete="off" />
+        <div id="autocomplete-box" class="autocomplete-box"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="tb-btn" id="cart-btn">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="cart-dot" id="cart-dot">0</span>
+        </button>
+        <button class="tb-btn" id="theme-btn" title="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- TABS -->
+
+    <!-- CATALOG TAB -->
+    <section id="tab-catalog" class="tab active">
+      <div class="tab-header">
+        <div>
+          <h1>Product Catalog</h1>
+          <p>Browse 17 products · click stars to rate · add to cart</p>
+        </div>
+        <div id="cat-filters" class="cat-filters"></div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- RECOMMENDATIONS TAB -->
+    <section id="tab-recs" class="tab">
+      <div class="tab-header">
+        <div>
+          <h1>Recommendations</h1>
+          <p>Three algorithms computed live in-browser using DSA structures</p>
+        </div>
+        <button class="refresh-btn" id="refresh-recs"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div class="rec-3col">
+        <div class="rec-col">
+          <div class="rec-col-head indigo-head">
+            <i class="fa-solid fa-tags"></i>
+            <div><h3>Content-Based</h3><p>Jaccard Tag Similarity + Min-Heap</p></div>
+          </div>
+          <div id="rec-content" class="rec-body"></div>
+        </div>
+        <div class="rec-col">
+          <div class="rec-col-head green-head">
+            <i class="fa-solid fa-network-wired"></i>
+            <div><h3>Collaborative</h3><p>Bipartite Graph + User Similarity</p></div>
+          </div>
+          <div id="rec-collab" class="rec-body"></div>
+        </div>
+        <div class="rec-col featured-col">
+          <div class="rec-col-head purple-head">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <div><h3>Hybrid Engine</h3><p>45% Content · 45% Collab · 10% Popularity</p></div>
+          </div>
+          <div id="rec-hybrid" class="rec-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH TAB -->
+    <section id="tab-graph" class="tab">
+      <div class="tab-header">
+        <div>
+          <h1>User–Product Interaction Graph</h1>
+          <p>Adjacency list representation of the bipartite graph with edge weights</p>
+        </div>
+      </div>
+      <div class="graph-legend">
+        <span><span class="dot indigo-dot"></span> User nodes</span>
+        <span><span class="dot cyan-dot"></span> Product nodes</span>
+        <span><span class="line green-line"></span> Weighted interaction edge</span>
+      </div>
+      <div class="graph-grid">
+        <div>
+          <h3 class="graph-section-title"><i class="fa-solid fa-users"></i> User Adjacency Lists</h3>
+          <div id="graph-users" class="graph-list"></div>
+        </div>
+        <div>
+          <h3 class="graph-section-title"><i class="fa-solid fa-box-open"></i> Product Adjacency Lists</h3>
+          <div id="graph-products" class="graph-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIE TAB -->
+    <section id="tab-trie" class="tab">
+      <div class="tab-header">
+        <div>
+          <h1>Trie Prefix Tree Visualizer</h1>
+          <p>Trace character-by-character node traversal paths in the search index</p>
+        </div>
+      </div>
+      <div class="trie-card">
+        <div class="trie-input-row">
+          <input id="trie-query" class="trie-input" type="text" placeholder="Type prefix (e.g. 'cook', 'mech', 'algo')…" />
+          <button class="trie-trace-btn" id="trie-trace-btn"><i class="fa-solid fa-route"></i> Trace Path</button>
+        </div>
+        <div class="trie-split">
+          <div>
+            <h3>Character Node Traversal</h3>
+            <div id="trie-path" class="trie-path-box"><span class="muted">Enter a prefix and click Trace Path.</span></div>
+          </div>
+          <div>
+            <h3>Indexed Products Found</h3>
+            <div id="trie-results" class="trie-results-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATION TAB -->
+    <section id="tab-sim" class="tab">
+      <div class="tab-header">
+        <div>
+          <h1>Simulation Lab</h1>
+          <p>Run a scripted user-activity scenario and compare before/after recommendations</p>
+        </div>
+      </div>
+      <div class="sim-layout">
+        <div class="sim-left">
+          <div class="sim-card">
+            <h3><i class="fa-solid fa-list-check"></i> Simulation Steps</h3>
+            <ul class="sim-steps" id="sim-steps">
+              <li class="sstep" id="s1"><span class="snum">1</span><div><b>Capture baseline</b><p>Record current top-5 hybrid recs</p></div></li>
+              <li class="sstep" id="s2"><span class="snum">2</span><div><b>Simulate activity</b><p>Search "algorithms", cart CLRS, rate Clean Code 5★</p></div></li>
+              <li class="sstep" id="s3"><span class="snum">3</span><div><b>Recompute scores</b><p>Update graph edges and Jaccard scores</p></div></li>
+              <li class="sstep" id="s4"><span class="snum">4</span><div><b>Show delta</b><p>Compare before vs after lists</p></div></li>
+            </ul>
+            <div class="sim-actions">
+              <button class="run-btn" id="sim-run"><i class="fa-solid fa-play"></i> Run Simulation</button>
+              <button class="sec-btn" id="sim-reset" disabled><i class="fa-solid fa-rotate-left"></i> Reset</button>
+              <button class="sec-btn" id="sim-download" disabled><i class="fa-solid fa-download"></i> Download Report</button>
+            </div>
+          </div>
+        </div>
+        <div class="sim-right">
+          <div class="sim-card">
+            <h3><i class="fa-solid fa-code-compare"></i> Before vs After (Hybrid Recs)</h3>
+            <div class="sim-compare">
+              <div>
+                <h4 class="before-label">BEFORE activity</h4>
+                <div id="sim-before" class="sim-list"><span class="muted">Run simulation first.</span></div>
+              </div>
+              <div>
+                <h4 class="after-label">AFTER activity</h4>
+                <div id="sim-after" class="sim-list"><span class="muted">Awaiting simulation…</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main-area -->
+</div><!-- /app -->
+
+<!-- CART DRAWER -->
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer">
+  <div class="cart-drawer-header">
+    <h2><i class="fa-solid fa-basket-shopping"></i> Your Cart</h2>
+    <button id="cart-close"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div id="cart-items-list" class="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span><strong id="cart-total">$0.00</strong>
+    </div>
+    <button class="checkout-btn" id="checkout-btn">
+      <i class="fa-solid fa-credit-card"></i> Checkout
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toast-msg"></span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

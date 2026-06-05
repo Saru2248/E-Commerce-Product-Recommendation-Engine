@@ -1,0 +1,4 @@
+# E-Commerce Product Recommendation Engine Requirements
+# This project runs on pure Python 3.8+ with zero third-party dependencies!
+# To run the project:
+# python main.py
