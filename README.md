@@ -184,7 +184,7 @@ E-Commerce-Product-Recommendation-Engine/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/your-username/E-Commerce-Product-Recommendation-Engine.git
+git clone https://github.com/Saru2248/E-Commerce-Product-Recommendation-Engine.git
 
 cd E-Commerce-Product-Recommendation-Engine
 ```
