@@ -5,7 +5,6 @@
 ![Python](https://img.shields.io/badge/Python-3.8+-blue)
 ![DSA](https://img.shields.io/badge/Data%20Structures-HashMap%20%7C%20Heap%20%7C%20Trie%20%7C%20Graph-orange)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
